@@ -56,13 +56,13 @@ mod benchmarks {
 		let product_type: <T as pallet::Config>::ProductTypeId = 1u32.into();
 		let price: BalanceFor<T> = 100u32.into();
 		
-		// 1. Setup the collection
+
 		NftMarketplace::<T>::create_collection(
 			RawOrigin::Signed(caller.clone()).into(), 
 			product_type
 		)?;
 
-		// 2. Mint the token
+
 		let token_id: TokenIdOf<T> = NextTokenId::<T>::get();
 		NftMarketplace::<T>::mint(
 			RawOrigin::Signed(caller.clone()).into(), 
@@ -70,8 +70,7 @@ mod benchmarks {
 			price
 		)?;
 
-		// 3. MANDATORY: The NFT must be in 'Sold' status for sell() to work
-		// We manually mutate the storage to prepare the state for the extrinsic
+
 		Products::<T>::mutate(token_id, |maybe_nft| {
 			if let Some(nft) = maybe_nft {
 				nft.status = NFTStatus::Sold;
@@ -80,13 +79,12 @@ mod benchmarks {
 			}
 		});
 		
-		// Ensure it's NOT in AvailableItems before the call
+
 		AvailableItems::<T>::remove(&product_type, &token_id);
 
 		#[extrinsic_call]
 		sell(RawOrigin::Signed(caller.clone()), token_id, price);
 
-		// 4. Verify the state changes
 		let nft = Products::<T>::get(&token_id).ok_or("NFT missing after sell")?;
 		assert_eq!(nft.status, NFTStatus::Available);
 		assert_eq!(nft.price, price);
