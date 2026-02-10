@@ -6,13 +6,12 @@ license = "MIT-0"
 repository = "https://github.com/paritytech/polkadot-sdk-solochain-template.git"
 
 [workspace]
-members = ["node", "pallets/rsa-challenge", "pallets/template", "runtime"]
+members = ["node", "pallets/nft-marketplace", "runtime"]
 resolver = "2"
 
 [workspace.dependencies]
 # members
-pallet-rsa-challenge = { path = "./pallets/rsa-challenge", default-features = false }
-pallet-template = { path = "./pallets/template", default-features = false }
+pallet-nft-marketplace = { path = "./pallets/nft-marketplace", default-features = false }
 solochain-template-node = { path = "./node", default-features = false }
 solochain-template-runtime = { path = "./runtime", default-features = false }
 
@@ -41,6 +40,7 @@ pallet-balances = { git = "https://github.com/paritytech/polkadot-sdk", rev = "d
 pallet-grandpa = { git = "https://github.com/paritytech/polkadot-sdk", rev = "dd54f6596a913ecc64ccbf7458d48e1f7dbe2d76", default-features = false }
 pallet-sudo = { git = "https://github.com/paritytech/polkadot-sdk", rev = "dd54f6596a913ecc64ccbf7458d48e1f7dbe2d76", default-features = false }
 pallet-timestamp = { git = "https://github.com/paritytech/polkadot-sdk", rev = "dd54f6596a913ecc64ccbf7458d48e1f7dbe2d76", default-features = false }
+pallet-nfts = { git = "https://github.com/paritytech/polkadot-sdk", rev = "dd54f6596a913ecc64ccbf7458d48e1f7dbe2d76", default-features = false }
 pallet-transaction-payment = { git = "https://github.com/paritytech/polkadot-sdk", rev = "dd54f6596a913ecc64ccbf7458d48e1f7dbe2d76", default-features = false }
 pallet-transaction-payment-rpc = { git = "https://github.com/paritytech/polkadot-sdk", rev = "dd54f6596a913ecc64ccbf7458d48e1f7dbe2d76", default-features = false }
 pallet-transaction-payment-rpc-runtime-api = { git = "https://github.com/paritytech/polkadot-sdk", rev = "dd54f6596a913ecc64ccbf7458d48e1f7dbe2d76", default-features = false }

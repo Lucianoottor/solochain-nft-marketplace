@@ -216,7 +216,9 @@ mod runtime {
 	#[runtime::pallet_index(6)]
 	pub type Sudo = pallet_sudo;
 
-	// Include the custom logic from the pallet-template in the runtime.
 	#[runtime::pallet_index(7)]
-	pub type Template = pallet_template;
+	pub type NftMarketplace = pallet_nft_marketplace;
+
+	#[runtime::pallet_index(8)]
+	pub type Nfts = pallet_nfts;
 }

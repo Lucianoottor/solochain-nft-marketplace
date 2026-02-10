@@ -21,7 +21,7 @@ scale-info = { features = ["derive", "serde"], workspace = true }
 serde_json = { features = ["alloc"], workspace = true, default-features = false }
 
 # My pallets
-pallet-template = { workspace = true }
+pallet-nft-marketplace = { workspace = true }
 
 # frame
 frame-executive = { workspace = true }
@@ -36,6 +36,7 @@ pallet-balances = { workspace = true }
 pallet-grandpa = { workspace = true }
 pallet-sudo = { workspace = true }
 pallet-timestamp = { workspace = true }
+pallet-nfts = { workspace = true }
 pallet-transaction-payment = { workspace = true }
 
 # primitives
@@ -81,10 +82,11 @@ std = [
 	"pallet-balances/std",
 	"pallet-grandpa/std",
 	"pallet-sudo/std",
-	"pallet-template/std",
 	"pallet-timestamp/std",
+	"pallet-nfts/std",
 	"pallet-transaction-payment-rpc-runtime-api/std",
 	"pallet-transaction-payment/std",
+	"pallet-nft-marketplace/std",
 	"scale-info/std",
 	"serde_json/std",
 	"sp-api/std",
@@ -111,8 +113,9 @@ runtime-benchmarks = [
 	"pallet-balances/runtime-benchmarks",
 	"pallet-grandpa/runtime-benchmarks",
 	"pallet-sudo/runtime-benchmarks",
-	"pallet-template/runtime-benchmarks",
 	"pallet-timestamp/runtime-benchmarks",
+	"pallet-nfts/runtime-benchmarks",
+	"pallet-nft-marketplace/runtime-benchmarks",
 	"pallet-transaction-payment/runtime-benchmarks",
 	"sp-runtime/runtime-benchmarks",
 ]
@@ -125,8 +128,8 @@ try-runtime = [
 	"pallet-balances/try-runtime",
 	"pallet-grandpa/try-runtime",
 	"pallet-sudo/try-runtime",
-	"pallet-template/try-runtime",
 	"pallet-timestamp/try-runtime",
+	"pallet-nfts/try-runtime",
 	"pallet-transaction-payment/try-runtime",
 	"sp-runtime/try-runtime",
 ]

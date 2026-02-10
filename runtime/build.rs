@@ -14,3 +14,4 @@ fn main() {
 /// this crate for wasm to speed up the compilation.
 #[cfg(not(feature = "std"))]
 fn main() {}
+

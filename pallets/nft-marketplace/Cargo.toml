@@ -1,5 +1,5 @@
 [package]
-name = "pallet-rsa-challenge"
+name = "pallet-nft-marketplace"
 version = "0.0.0"
 authors.workspace = true
 edition.workspace = true
@@ -7,7 +7,7 @@ homepage.workspace = true
 license = "Unlicense"
 publish = false
 repository.workspace = true
-description = "FRAME pallet template for defining custom runtime logic."
+description = "FRAME Pallet - An environment for NFT selling/reselling"
 
 [package.metadata.docs.rs]
 targets = ["x86_64-unknown-linux-gnu"]
@@ -22,6 +22,7 @@ scale-info = { features = ["derive"], workspace = true }
 # frame pallets
 pallet-balances = { workspace = true }
 pallet-timestamp = { workspace = true }
+pallet-nfts = { workspace = true }
 
 # frame deps
 frame-benchmarking = { optional = true, workspace = true }
@@ -29,6 +30,7 @@ frame-support = { workspace = true }
 frame-system = { workspace = true }
 
 [dev-dependencies]
+pallet-balances = { workspace = true, default-features = true }
 sp-core = { workspace = true, default-features = true }
 sp-io = { workspace = true, default-features = true }
 
